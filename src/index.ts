@@ -47,6 +47,10 @@ import {HealthRepositoryPrisma} from '@modules/health/infrastructure/HealthRepos
 import {HealthUseCases} from '@modules/health/application/HealthUseCases';
 import {HealthController} from '@modules/health/interface/HealthController';
 import {HealthRoutes} from '@modules/health/interface/HealthRoutes';
+import {GetFamilyTreeFileUseCase} from '@modules/family-tree/application/GetFamilyTreeFileUseCase';
+import {NextcloudFamilyTreeProvider} from '@modules/family-tree/infrastructure/NextcloudFamilyTreeProvider';
+import {FamilyTreeController} from '@modules/family-tree/interface/FamilyTreeController';
+import {FamilyTreeRoutes} from '@modules/family-tree/interface/FamilyTreeRoutes';
 
 // Shared Connectors
 import {SmartThingsHttpClient} from './shared/connectors/smartthings/infrastructure/SmartThingsHttpClient';
@@ -157,6 +161,14 @@ const reminderUseCases = new ReminderUseCases(reminderRepository, new Map([
 const reminderController = new ReminderController(reminderUseCases);
 const healthController = new HealthController(new HealthUseCases(new HealthRepositoryPrisma(prisma)));
 
+const familyTreeProvider = new NextcloudFamilyTreeProvider({
+    webdavUrl: process.env.FAMILY_TREE_WEBDAV_URL || '',
+    username: process.env.FAMILY_TREE_WEBDAV_USER || '',
+    password: process.env.FAMILY_TREE_WEBDAV_PASSWORD || '',
+    directory: process.env.FAMILY_TREE_DIRECTORY || '',
+});
+const familyTreeController = new FamilyTreeController(new GetFamilyTreeFileUseCase(familyTreeProvider));
+
 // --- SmartThings Connector (Shared Kernel) ---
 const stConfigRepo = new SmartThingsConfigRepositoryPrisma(prisma);
 const stClient = new SmartThingsHttpClient(stConfigRepo, () => {
@@ -189,6 +201,7 @@ const smartHomeController = new SmartHomeController(getSmartHomeDevicesUseCase, 
 // ===== END COMPOSITION ROOT =====
 
 // ===== ROUTES =====
+app.use(FamilyTreeRoutes(familyTreeController));
 // commentary
 app.use('/api', CommentaryRoutes(commentaryController));
 app.use('/api', featureRoutes(featureController));
