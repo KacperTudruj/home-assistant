@@ -41,6 +41,7 @@ Projekt jest rozwijany **bez presji**, bez „enterprise overengineering”.
 
 - [Integracja Zigbee (Lokalna)](docs/ZIGBEE_LOCAL_INTEGRATION.md) — Przewodnik konfiguracji Zigbee2MQTT oraz integracji z backendem.
 - [Czat AI przez Ollamę w LAN](docs/ai-chat.md) — zapisane rozmowy, persony, API i wdrożenie.
+- [HTTPS czatu w LAN](docs/HTTPS_LAN.md) — opcjonalny port 8443, lokalny certyfikat i Samsung S23+ / Chrome.
 
 ### Czat AI
 
@@ -71,6 +72,13 @@ Migracja `20261222120000_add_ai_chat_conversations` dodaje `AiChatConversation`,
 Start API generuje nowego klienta Prisma. Nie resetuj bazy i nie usuwaj wolumenów.
 Po wdrożeniu otwórz `http://<ADRES_SERWERA>:3000/ai-chat`; Swagger jest pod `/api/docs`.
 Pełne komendy testu API i opis obsługi błędów są w [instrukcji czatu](docs/ai-chat.md).
+
+Dla przyszłego dostępu do mikrofonu z telefonu przygotowano opcjonalne HTTPS:
+**`https://192.168.1.20:8443/ai-chat`**. Osobny `docker-compose.https.yml` uruchamia tylko Caddy;
+HTTP na porcie 3000 i Apache na porcie 80 pozostają dostępne. Wymaga ręcznego uruchomienia
+oraz zaufania lokalnemu CA na telefonie. Nie zmieniaj `.env` ani `.env.local` — adres LAN
+przekazuje się zmienną powłoki. Dokładne komendy i kontrola wolnych portów są w
+[instrukcji HTTPS](docs/HTTPS_LAN.md). Nie potrzeba migracji bazy ani żadnej nowej usługi AI.
 
 ## Testy
 

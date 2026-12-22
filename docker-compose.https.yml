@@ -1,0 +1,19 @@
+# Optional LAN HTTPS. Include explicitly alongside docker-compose.yml.
+# Set LAN_HTTPS_IP in the calling shell; no changes to .env files are needed.
+services:
+  lan-https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - target: 443
+        published: "${LAN_HTTPS_PORT:-8443}"
+        host_ip: "${LAN_HTTPS_IP:?Set LAN_HTTPS_IP to the server LAN IPv4 address}"
+        protocol: tcp
+    environment:
+      LAN_HTTPS_IP: "${LAN_HTTPS_IP:?Set LAN_HTTPS_IP to the server LAN IPv4 address}"
+    volumes:
+      - ./deploy/https/Caddyfile:/etc/caddy/Caddyfile:ro
+      - lan_https_data:/data
+
+volumes:
+  lan_https_data:
