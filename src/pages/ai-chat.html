@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Czat AI – Tudruj</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ai-chat.css">
+</head>
+<body data-page="ai-chat" data-app-title="Czat AI">
+<main class="container chat-page">
+  <div id="app-nav-root"></div>
+  <header class="chat-page-heading">
+    <div><p class="eyebrow">Rozmowy z personami</p><h1>Czat <span class="accent">AI</span></h1></div>
+    <button id="new-conversation" type="button" class="btn-primary">＋ Nowa rozmowa</button>
+  </header>
+  <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
+  <div id="chat-layout" class="chat-layout" data-view="list">
+    <aside class="chat-sidebar" aria-labelledby="conversations-heading">
+      <div class="chat-section-heading"><h2 id="conversations-heading">Twoje rozmowy</h2><button id="refresh-conversations" class="btn-link" type="button" aria-label="Odśwież rozmowy">Odśwież</button></div>
+      <nav id="conversation-list" class="chat-conversation-list" aria-label="Lista rozmów"><p class="chat-muted">Ładowanie rozmów…</p></nav>
+    </aside>
+    <section class="chat-thread" aria-labelledby="conversation-title">
+      <header class="chat-thread-heading">
+        <button id="show-conversations" class="btn-secondary chat-mobile-back" type="button">‹ Rozmowy</button>
+        <div class="chat-thread-title"><h2 id="conversation-title">Wybierz rozmowę</h2><p id="conversation-persona" class="chat-muted">Lub rozpocznij nową z wybraną personą.</p></div>
+        <button id="delete-conversation" class="btn-link chat-delete" type="button" disabled>Usuń</button>
+      </header>
+      <ol id="chat-messages" class="chat-messages" aria-label="Historia rozmowy" tabindex="0"><li class="chat-empty">Tutaj zaczyna się rozmowa.</li></ol>
+      <form id="chat-message-form" class="chat-composer">
+        <label for="chat-message">Twoja wiadomość</label>
+        <textarea id="chat-message" name="message" rows="2" maxlength="4000" placeholder="Napisz coś…" required disabled></textarea>
+        <div class="chat-composer-footer"><span id="chat-send-hint" class="chat-muted">AI tylko rozmawia i nie wykonuje akcji.</span><button id="send-message" class="btn-primary" type="submit" disabled>Wyślij ↗</button></div>
+      </form>
+    </section>
+  </div>
+</main>
+<dialog id="new-conversation-dialog" class="chat-dialog">
+  <form id="new-conversation-form">
+    <h2>Nowa rozmowa</h2>
+    <label for="conversation-name">Nazwa (opcjonalnie)</label>
+    <input id="conversation-name" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Np. Pomysły na weekend">
+    <label for="conversation-persona-select">Z kim chcesz porozmawiać?</label>
+    <select id="conversation-persona-select" name="personaId" required></select>
+    <p id="persona-description" class="chat-muted"></p>
+    <p id="new-conversation-error" class="chat-form-error" role="alert"></p>
+    <div class="chat-dialog-actions"><button id="cancel-conversation" class="btn-secondary" type="button">Anuluj</button><button id="create-conversation" class="btn-primary" type="submit">Utwórz rozmowę</button></div>
+  </form>
+</dialog>
+<script type="module" src="/js/modules/ai-chat.js"></script>
+</body>
+</html>

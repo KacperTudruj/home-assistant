@@ -9,6 +9,8 @@ const errorStatuses: Record<ChatErrorCode, number> = {
     UNAVAILABLE: 503,
     TIMEOUT: 504,
     UPSTREAM_ERROR: 502,
+    CONVERSATION_NOT_FOUND: 404,
+    CONVERSATION_BUSY: 409,
 };
 
 export class AiChatController {

@@ -43,7 +43,8 @@
  *         error: { type: string }
  *         code:
  *           type: string
- *           enum: [INVALID, PERSONA_NOT_FOUND, NOT_CONFIGURED, UNAVAILABLE, TIMEOUT, UPSTREAM_ERROR]
+ *           enum: [INVALID, PERSONA_NOT_FOUND, NOT_CONFIGURED, UNAVAILABLE, TIMEOUT, UPSTREAM_ERROR, CONVERSATION_NOT_FOUND, CONVERSATION_BUSY, INTERNAL_ERROR]
+ *         userMessageSaved: { type: boolean, description: Wiadomość użytkownika została zapisana mimo błędu odpowiedzi. }
  * /api/ai-chat/personas:
  *   get:
  *     tags: [AI Chat]
@@ -68,7 +69,7 @@
  *   post:
  *     tags: [AI Chat]
  *     security: [{ AiChatBasicAuth: [] }]
- *     summary: Wyślij wiadomość do persony
+ *     summary: Bezstanowa rozmowa z personą (zgodność z dotychczasowym API)
  *     description: Wyłącznie rozmowa tekstowa, bez narzędzi i wykonywania akcji. Backend wysyła żądanie HTTP do Ollamy w LAN, bez streamingu. Limit czasu to 60 sekund; brak automatycznych ponowień i pobierania modeli.
  *     requestBody:
  *       required: true

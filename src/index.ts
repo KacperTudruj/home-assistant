@@ -56,6 +56,10 @@ import {OllamaChatProvider} from '@modules/ai-chat/infrastructure/OllamaChatProv
 import {StaticPersonaCatalog} from '@modules/ai-chat/infrastructure/StaticPersonaCatalog';
 import {AiChatController} from '@modules/ai-chat/interface/AiChatController';
 import {AiChatRoutes} from '@modules/ai-chat/interface/AiChatRoutes';
+import {ChatConversationUseCases} from '@modules/ai-chat/application/ChatConversationUseCases';
+import {ChatConversationRepositoryPrisma} from '@modules/ai-chat/infrastructure/ChatConversationRepositoryPrisma';
+import {ChatConversationController} from '@modules/ai-chat/interface/ChatConversationController';
+import {ChatConversationRoutes} from '@modules/ai-chat/interface/ChatConversationRoutes';
 
 // Shared Connectors
 import {SmartThingsHttpClient} from './shared/connectors/smartthings/infrastructure/SmartThingsHttpClient';
@@ -121,6 +125,9 @@ app.get('/smart-agd', (_, res) => {
 app.get('/camera', (_, res) => {
     res.sendFile(path.join(PAGES_DIR, 'camera.html'));
 });
+app.get('/ai-chat', (_, res) => {
+    res.sendFile(path.join(PAGES_DIR, 'ai-chat.html'));
+});
 
 // ===== COMPOSITION ROOT =====
 const prisma = new PrismaClient();
@@ -174,12 +181,17 @@ const familyTreeProvider = new NextcloudFamilyTreeProvider({
 });
 const familyTreeController = new FamilyTreeController(new GetFamilyTreeFileUseCase(familyTreeProvider));
 
-const aiChatController = new AiChatController(new SendChatMessageUseCase(
-    new StaticPersonaCatalog(),
+const aiChatPersonas = new StaticPersonaCatalog();
+const sendChatMessage = new SendChatMessageUseCase(
+    aiChatPersonas,
     new OllamaChatProvider({
         baseUrl: process.env.OLLAMA_BASE_URL || '',
         model: process.env.OLLAMA_MODEL || '',
     }),
+);
+const aiChatController = new AiChatController(sendChatMessage);
+const chatConversationController = new ChatConversationController(new ChatConversationUseCases(
+    new ChatConversationRepositoryPrisma(prisma), aiChatPersonas, sendChatMessage,
 ));
 
 // --- SmartThings Connector (Shared Kernel) ---
@@ -224,6 +236,7 @@ app.use('/api', HealthRoutes(healthController));
 app.use('/api', AgdRoutes(agdController));
 app.use('/api', SmartHomeRoutes(smartHomeController));
 app.use('/api', AiChatRoutes(aiChatController));
+app.use('/api', ChatConversationRoutes(chatConversationController));
 
 
 // health check

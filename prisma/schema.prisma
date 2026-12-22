@@ -195,6 +195,39 @@ model HealthDistanceRecord {
   @@index([date])
 }
 
+/// =======================
+/// AI Chat MODULE
+/// =======================
+
+enum AiChatMessageRole {
+  user
+  assistant
+}
+
+model AiChatConversation {
+  id              String   @id @default(uuid())
+  title           String   @db.VarChar(120)
+  personaId       String   @db.VarChar(64)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  processingToken String?
+  processingUntil DateTime?
+  messages        AiChatMessage[]
+
+  @@index([updatedAt])
+}
+
+model AiChatMessage {
+  id             Int                 @id @default(autoincrement())
+  conversationId String
+  role           AiChatMessageRole
+  content        String
+  createdAt      DateTime            @default(now())
+  conversation   AiChatConversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, id])
+}
+
 model SystemConfigurationSmartAgd {
   id    String @id @default(uuid())
   key   String @unique

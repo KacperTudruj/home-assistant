@@ -40,6 +40,37 @@ Projekt jest rozwijany **bez presji**, bez „enterprise overengineering”.
 ## 📚 Dokumentacja
 
 - [Integracja Zigbee (Lokalna)](docs/ZIGBEE_LOCAL_INTEGRATION.md) — Przewodnik konfiguracji Zigbee2MQTT oraz integracji z backendem.
+- [Czat AI przez Ollamę w LAN](docs/ai-chat.md) — zapisane rozmowy, persony, API i wdrożenie.
+
+### Czat AI
+
+Strona `/ai-chat` (kafelek **Czat AI**) udostępnia wiele rozmów z personą wybieraną przy
+tworzeniu. Działa na telefonie w LAN, używa Vanilla JS i istniejącego Basic Auth
+(`BASIC_AUTH_USER`, `BASIC_AUTH_PASSWORD`). Rozmowy są wspólne dla zalogowanych urządzeń.
+Pełna historia i persona są zapisywane w PostgreSQL przez Prisma, a backend sam wybiera
+ostatni, ograniczony fragment historii do modelu. Wiadomość użytkownika pozostaje zapisana
+także po błędzie Ollamy. Czat tylko rozmawia i nie wykonuje akcji domowych.
+
+Ollama i model nadal działają wyłącznie na komputerze Windows. Backend korzysta z
+`OLLAMA_BASE_URL` i `OLLAMA_MODEL` ustawianych ręcznie w serwerowym `.env.local`.
+Nie dodano żadnej usługi AI do Compose ani zależności do pobierania modeli.
+Katalog person i dotychczasowe bezstanowe API pozostają dostępne.
+
+Po dostarczeniu plików na serwer, w katalogu projektu (istniejący PostgreSQL musi działać):
+
+```sh
+docker compose config --quiet
+docker compose build api
+docker compose run --rm --no-deps api npm run migrate:deploy
+docker compose up -d --no-deps --force-recreate api
+docker compose config --services
+```
+
+Migracja `20261222120000_add_ai_chat_conversations` dodaje `AiChatConversation`,
+`AiChatMessage`, enum ról, indeksy i kafelek aplikacji. Nie usuwa istniejących danych.
+Start API generuje nowego klienta Prisma. Nie resetuj bazy i nie usuwaj wolumenów.
+Po wdrożeniu otwórz `http://<ADRES_SERWERA>:3000/ai-chat`; Swagger jest pod `/api/docs`.
+Pełne komendy testu API i opis obsługi błędów są w [instrukcji czatu](docs/ai-chat.md).
 
 ## Testy
 
