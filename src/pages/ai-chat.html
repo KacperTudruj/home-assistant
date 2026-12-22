@@ -30,7 +30,9 @@
       <form id="chat-message-form" class="chat-composer">
         <label for="chat-message">Twoja wiadomość</label>
         <textarea id="chat-message" name="message" rows="2" maxlength="4000" placeholder="Napisz coś…" required disabled></textarea>
-        <div class="chat-composer-footer"><span id="chat-send-hint" class="chat-muted">AI tylko rozmawia i nie wykonuje akcji.</span><button id="send-message" class="btn-primary" type="submit" disabled>Wyślij ↗</button></div>
+        <p id="voice-status" class="chat-voice-status" role="status" aria-live="polite"></p>
+        <div class="chat-composer-footer"><div class="chat-voice-actions"><button id="record-message" class="btn-secondary" type="button" aria-pressed="false" disabled>🎙 Nagraj</button><button id="cancel-recording" class="btn-link" type="button" hidden>Anuluj</button></div><button id="send-message" class="btn-primary" type="submit" disabled>Wyślij ↗</button></div>
+        <p id="chat-send-hint" class="chat-muted chat-voice-hint">AI tylko rozmawia i nie wykonuje akcji. Nagranie zamienia się w tekst do sprawdzenia.</p>
       </form>
     </section>
   </div>

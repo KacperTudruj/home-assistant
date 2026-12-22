@@ -4,3 +4,6 @@ dist
 .git
 .gitignore
 npm-debug.log
+
+# Windows-only STT, including its venv and model weights, never enters the API image.
+pc-services/stt

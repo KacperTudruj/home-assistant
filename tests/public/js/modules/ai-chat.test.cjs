@@ -56,6 +56,8 @@ function setup() {
         document: { getElementById(id) { assert.ok(elements.has(id), id); return elements.get(id); }, createElement: tag => new Element(tag), addEventListener() {} },
     });
     const source = fs.readFileSync(path.join(root, 'public/js/modules/ai-chat.js'), 'utf8').replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '');
+    const voice = fs.readFileSync(path.join(root, 'public/js/modules/ai-chat-voice.js'), 'utf8').replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '');
+    vm.runInContext(voice, context);
     vm.runInContext(source, context);
     return { context, elements, requests, history, conversations, async load() { await context.initAiChat(); }, setFail(value) { fail = value; }, setHold(value) { hold = value; } };
 }

@@ -60,6 +60,9 @@ import {ChatConversationUseCases} from '@modules/ai-chat/application/ChatConvers
 import {ChatConversationRepositoryPrisma} from '@modules/ai-chat/infrastructure/ChatConversationRepositoryPrisma';
 import {ChatConversationController} from '@modules/ai-chat/interface/ChatConversationController';
 import {ChatConversationRoutes} from '@modules/ai-chat/interface/ChatConversationRoutes';
+import {TranscribeAudioUseCase} from '@modules/ai-chat/application/TranscribeAudioUseCase';
+import {HttpSpeechTranscriber} from '@modules/ai-chat/infrastructure/HttpSpeechTranscriber';
+import {SpeechRoutes} from '@modules/ai-chat/interface/SpeechRoutes';
 
 // Shared Connectors
 import {SmartThingsHttpClient} from './shared/connectors/smartthings/infrastructure/SmartThingsHttpClient';
@@ -193,6 +196,10 @@ const aiChatController = new AiChatController(sendChatMessage);
 const chatConversationController = new ChatConversationController(new ChatConversationUseCases(
     new ChatConversationRepositoryPrisma(prisma), aiChatPersonas, sendChatMessage,
 ));
+const transcribeAudio = new TranscribeAudioUseCase(new HttpSpeechTranscriber({
+    baseUrl: process.env.STT_BASE_URL || '',
+    token: process.env.STT_API_TOKEN || '',
+}));
 
 // --- SmartThings Connector (Shared Kernel) ---
 const stConfigRepo = new SmartThingsConfigRepositoryPrisma(prisma);
@@ -237,6 +244,7 @@ app.use('/api', AgdRoutes(agdController));
 app.use('/api', SmartHomeRoutes(smartHomeController));
 app.use('/api', AiChatRoutes(aiChatController));
 app.use('/api', ChatConversationRoutes(chatConversationController));
+app.use('/api', SpeechRoutes(transcribeAudio));
 
 
 // health check

@@ -1,0 +1,6 @@
+# Install exclusively in a virtual environment on the Windows PC.
+# This pair uses CUDA 12 + cuDNN 9, including support for the RTX 2070.
+faster-whisper==1.2.1
+ctranslate2==4.6.0
+av>=11,<17
+numpy>=1.26,<3

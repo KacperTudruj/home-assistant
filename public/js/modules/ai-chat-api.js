@@ -1,11 +1,14 @@
-export async function chatRequest(path, {method = 'GET', body} = {}) {
+export async function chatRequest(path, {method = 'GET', body, audio, signal} = {}) {
     const controller = new AbortController();
+    const abort = () => controller.abort();
+    signal?.addEventListener('abort', abort, {once: true});
+    if (signal?.aborted) controller.abort();
     const timer = setTimeout(() => controller.abort(), 75000);
     try {
         const response = await fetch(`/api/ai-chat${path}`, {
             method, credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
-            headers: body === undefined ? {} : {'Content-Type': 'application/json'},
-            ...(body === undefined ? {} : {body: JSON.stringify(body)}),
+            headers: audio ? {'Content-Type': audio.type} : body === undefined ? {} : {'Content-Type': 'application/json'},
+            ...(audio ? {body: audio} : body === undefined ? {} : {body: JSON.stringify(body)}),
         });
         if (response.status === 204) return undefined;
         const data = await response.json().catch(() => ({}));
@@ -19,5 +22,6 @@ export async function chatRequest(path, {method = 'GET', body} = {}) {
         return data;
     } finally {
         clearTimeout(timer);
+        signal?.removeEventListener('abort', abort);
     }
 }

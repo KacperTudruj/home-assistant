@@ -4,7 +4,9 @@ Adres przez przygotowane lokalne HTTPS: **`https://192.168.1.20:8443/ai-chat`**.
 Dotychczasowy HTTP pozostaje dostępny pod `http://192.168.1.20:3000/ai-chat`.
 HTTPS uruchamia się osobno; instrukcja sprawdzenia portów, uruchomienia proxy i zaufania
 certyfikatowi na Samsungu S23+ jest w [HTTPS w LAN](HTTPS_LAN.md).
-To przygotowanie do mikrofonu w Chrome; nie dodaje jeszcze obsługi głosu.
+Czat obsługuje dyktowanie przez MediaRecorder i lokalne STT na Windows PC. Rozpoznany
+tekst można poprawić przed wysłaniem. Osobna instalacja PC i konfiguracja backendu:
+[STT w LAN](STT_LAN.md).
 
 W komunikacji z AI backend jest wyłącznie klientem HTTP. Ollama i wybrany model działają na osobnym komputerze
 z Windows. Serwer nie instaluje, nie pobiera ani nie uruchamia modeli, Ollamy, Whispera czy TTS.

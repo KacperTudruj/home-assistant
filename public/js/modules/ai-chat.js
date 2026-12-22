@@ -1,5 +1,6 @@
 import {renderAppNav} from './navigation.js';
 import {chatRequest} from './ai-chat-api.js';
+import {initChatVoice} from './ai-chat-voice.js';
 
 export function initAiChat() {
     renderAppNav();
@@ -17,6 +18,7 @@ export function initAiChat() {
     let history = [];
     let busy = false;
     let loadingVersion = 0;
+    let voice;
 
     function notice(text, error = false) {
         status.textContent = text;
@@ -35,6 +37,7 @@ export function initAiChat() {
         byId('refresh-conversations').disabled = value;
         for (const button of list.querySelectorAll('button')) button.disabled = value;
         byId('send-message').textContent = value ? 'Czekaj…' : 'Wyślij ↗';
+        voice?.updateAvailability();
     }
 
     function renderList() {
@@ -187,6 +190,7 @@ export function initAiChat() {
         event.preventDefault();
         const text = composer.value.trim();
         if (busy || !selected || !text) return;
+        if (text.length > 4000) { notice('Skróć wiadomość do 4000 znaków przed wysłaniem.', true); return; }
         const id = selected.id;
         const previousId = history.at(-1)?.id || 0;
         controls(true);
@@ -233,6 +237,11 @@ export function initAiChat() {
             notice('Rozmowa usunięta.');
         } catch (error) { notice(error.message, true); }
         finally { controls(false); }
+    });
+
+    voice = initChatVoice({
+        button: byId('record-message'), cancelButton: byId('cancel-recording'), status: byId('voice-status'),
+        composer, isAvailable: () => Boolean(selected) && !busy, onBusy: controls,
     });
 
     async function load() {

@@ -42,6 +42,7 @@ Projekt jest rozwijany **bez presji**, bez „enterprise overengineering”.
 - [Integracja Zigbee (Lokalna)](docs/ZIGBEE_LOCAL_INTEGRATION.md) — Przewodnik konfiguracji Zigbee2MQTT oraz integracji z backendem.
 - [Czat AI przez Ollamę w LAN](docs/ai-chat.md) — zapisane rozmowy, persony, API i wdrożenie.
 - [HTTPS czatu w LAN](docs/HTTPS_LAN.md) — opcjonalny port 8443, lokalny certyfikat i Samsung S23+ / Chrome.
+- [Dyktowanie przez lokalne STT](docs/STT_LAN.md) — mikrofon w Chrome i osobna usługa na Windows PC z RTX 2070.
 
 ### Czat AI
 
@@ -73,12 +74,19 @@ Start API generuje nowego klienta Prisma. Nie resetuj bazy i nie usuwaj wolumen�
 Po wdrożeniu otwórz `http://<ADRES_SERWERA>:3000/ai-chat`; Swagger jest pod `/api/docs`.
 Pełne komendy testu API i opis obsługi błędów są w [instrukcji czatu](docs/ai-chat.md).
 
-Dla przyszłego dostępu do mikrofonu z telefonu przygotowano opcjonalne HTTPS:
+Dla dostępu do mikrofonu z telefonu przygotowano opcjonalne HTTPS:
 **`https://192.168.1.20:8443/ai-chat`**. Osobny `docker-compose.https.yml` uruchamia tylko Caddy;
 HTTP na porcie 3000 i Apache na porcie 80 pozostają dostępne. Wymaga ręcznego uruchomienia
 oraz zaufania lokalnemu CA na telefonie. Nie zmieniaj `.env` ani `.env.local` — adres LAN
 przekazuje się zmienną powłoki. Dokładne komendy i kontrola wolnych portów są w
 [instrukcji HTTPS](docs/HTTPS_LAN.md). Nie potrzeba migracji bazy ani żadnej nowej usługi AI.
+
+Przycisk **Nagraj** w czacie używa MediaRecorder i pozwala zatrzymać lub anulować nagranie.
+Tekst z lokalnego STT jest wstawiany do edycji przed ręcznym wysłaniem. Limit UI to 55 s,
+STT sprawdza twardy limit 60 s, a plik może mieć do 5 MiB. Backend tylko przekazuje audio
+przez LAN do osobnej usługi Windows, używając `STT_BASE_URL` i `STT_API_TOKEN`.
+Instalacja PC jest w [pc-services/stt/README.md](pc-services/stt/README.md), a wdrożenie samego
+backendu w [docs/STT_LAN.md](docs/STT_LAN.md). STT i modele nie są dodawane do Compose serwera.
 
 ## Testy
 

@@ -5,8 +5,8 @@ Adres czatu po ręcznym uruchomieniu konfiguracji:
 - **HTTPS z telefonu:** `https://192.168.1.20:8443/ai-chat`
 - Dotychczasowy HTTP: `http://192.168.1.20:3000/ai-chat`
 
-HTTPS jest przygotowaniem do przyszłego mikrofonu w Chrome na Androidzie. Samo dodanie
-HTTPS nie dodaje nagrywania, rozpoznawania mowy ani usług AI. `getUserMedia()` wymaga
+HTTPS jest wymagane dla mikrofonu w Chrome na Androidzie. Nagrywanie i lokalne STT opisuje
+osobna [instrukcja STT](STT_LAN.md); sam plik HTTPS nie uruchamia usług AI. `getUserMedia()` wymaga
 bezpiecznego kontekstu i osobnej zgody na mikrofon
 ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)).
 
@@ -197,9 +197,8 @@ window.isSecureContext                              // true
 typeof navigator.mediaDevices?.getUserMedia          // "function"
 ```
 
-To sprawdza gotowość przeglądarki, bez uruchamiania mikrofonu. W tej wersji czatu nie ma
-jeszcze nagrywania ani przycisku mikrofonu, więc strona nie prosi o zgodę na nagrywanie.
-Po dodaniu tej funkcji Chrome musi mieć pozwolenie Androida na mikrofon, a konkretny origin
+To sprawdza gotowość przeglądarki, bez uruchamiania mikrofonu. W czacie zgoda na mikrofon
+jest żądana dopiero po naciśnięciu „Nagraj”. Chrome musi mieć pozwolenie Androida na mikrofon, a konkretny origin
 HTTPS — zgodę użytkownika w Chrome. Ustawienia: **Chrome → ⋮ → Ustawienia → Ustawienia
 witryn → Mikrofon** oraz **Android → Ustawienia → Aplikacje → Chrome → Uprawnienia → Mikrofon**
 ([Google Chrome Help](https://support.google.com/chrome/answer/2693767?co=GENIE.Platform%3DAndroid&hl=en)).
