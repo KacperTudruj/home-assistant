@@ -12,7 +12,7 @@ Eksperymentalny backend do zarządzania domem 🐶.
         },
         servers: [
             {
-                url: "http://192.168.1.46:3000",
+                url: "http://192.168.1.20:3000",
                 description: "Home server (LAN)",
             },
             {
