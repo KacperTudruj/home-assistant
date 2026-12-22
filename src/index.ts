@@ -51,6 +51,11 @@ import {GetFamilyTreeFileUseCase} from '@modules/family-tree/application/GetFami
 import {NextcloudFamilyTreeProvider} from '@modules/family-tree/infrastructure/NextcloudFamilyTreeProvider';
 import {FamilyTreeController} from '@modules/family-tree/interface/FamilyTreeController';
 import {FamilyTreeRoutes} from '@modules/family-tree/interface/FamilyTreeRoutes';
+import {SendChatMessageUseCase} from '@modules/ai-chat/application/SendChatMessageUseCase';
+import {OllamaChatProvider} from '@modules/ai-chat/infrastructure/OllamaChatProvider';
+import {StaticPersonaCatalog} from '@modules/ai-chat/infrastructure/StaticPersonaCatalog';
+import {AiChatController} from '@modules/ai-chat/interface/AiChatController';
+import {AiChatRoutes} from '@modules/ai-chat/interface/AiChatRoutes';
 
 // Shared Connectors
 import {SmartThingsHttpClient} from './shared/connectors/smartthings/infrastructure/SmartThingsHttpClient';
@@ -169,6 +174,14 @@ const familyTreeProvider = new NextcloudFamilyTreeProvider({
 });
 const familyTreeController = new FamilyTreeController(new GetFamilyTreeFileUseCase(familyTreeProvider));
 
+const aiChatController = new AiChatController(new SendChatMessageUseCase(
+    new StaticPersonaCatalog(),
+    new OllamaChatProvider({
+        baseUrl: process.env.OLLAMA_BASE_URL || '',
+        model: process.env.OLLAMA_MODEL || '',
+    }),
+));
+
 // --- SmartThings Connector (Shared Kernel) ---
 const stConfigRepo = new SmartThingsConfigRepositoryPrisma(prisma);
 const stClient = new SmartThingsHttpClient(stConfigRepo, () => {
@@ -210,6 +223,7 @@ app.use('/api', ReminderRoutes(reminderController));
 app.use('/api', HealthRoutes(healthController));
 app.use('/api', AgdRoutes(agdController));
 app.use('/api', SmartHomeRoutes(smartHomeController));
+app.use('/api', AiChatRoutes(aiChatController));
 
 
 // health check
